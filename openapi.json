@@ -1,0 +1,1054 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CanonGuard API",
+    "description": "Canon-Safe RAG NPC Studio & Real-Time Hallucination Auditor",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bible/upload": {
+      "post": {
+        "tags": [
+          "World Bible"
+        ],
+        "summary": "Upload World Bible",
+        "operationId": "upload_world_bible_api_bible_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_world_bible_api_bible_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BibleUploadResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bible/{bible_id}/chunks": {
+      "get": {
+        "tags": [
+          "World Bible"
+        ],
+        "summary": "Get Bible Chunks",
+        "operationId": "get_bible_chunks_api_bible__bible_id__chunks_get",
+        "parameters": [
+          {
+            "name": "bible_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Bible Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LoreChunk"
+                  },
+                  "title": "Response Get Bible Chunks Api Bible  Bible Id  Chunks Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/npc": {
+      "get": {
+        "tags": [
+          "NPC Config"
+        ],
+        "summary": "List Npcs",
+        "operationId": "list_npcs_api_npc_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NPCConfig"
+                  },
+                  "type": "array",
+                  "title": "Response List Npcs Api Npc Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "NPC Config"
+        ],
+        "summary": "Save Npc",
+        "operationId": "save_npc_api_npc_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NPCConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NPCConfig"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "tags": [
+          "Chat & Auditor"
+        ],
+        "summary": "Chat With Npc",
+        "operationId": "chat_with_npc_api_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stress-test/run": {
+      "post": {
+        "tags": [
+          "Stress Test"
+        ],
+        "summary": "Run Stress Test",
+        "operationId": "run_stress_test_api_stress_test_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StressTestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StressTestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/metrics/summary": {
+      "get": {
+        "tags": [
+          "Metrics"
+        ],
+        "summary": "Get Metrics Summary",
+        "operationId": "get_metrics_summary_api_metrics_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AuditReport": {
+        "properties": {
+          "canon_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Canon Score"
+          },
+          "verdicts": {
+            "items": {
+              "$ref": "#/components/schemas/ClaimVerdict"
+            },
+            "type": "array",
+            "title": "Verdicts"
+          },
+          "has_contradiction": {
+            "type": "boolean",
+            "title": "Has Contradiction"
+          },
+          "has_unsupported": {
+            "type": "boolean",
+            "title": "Has Unsupported"
+          },
+          "audit_latency_ms": {
+            "type": "integer",
+            "title": "Audit Latency Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "canon_score",
+          "verdicts",
+          "has_contradiction",
+          "has_unsupported",
+          "audit_latency_ms"
+        ],
+        "title": "AuditReport"
+      },
+      "AuditorConfig": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled",
+            "default": true
+          },
+          "strict_mode": {
+            "type": "boolean",
+            "title": "Strict Mode",
+            "default": true
+          },
+          "auto_correct": {
+            "type": "boolean",
+            "title": "Auto Correct",
+            "default": true
+          },
+          "max_retries": {
+            "type": "integer",
+            "title": "Max Retries",
+            "default": 2
+          },
+          "flag_unsupported_claims": {
+            "type": "boolean",
+            "title": "Flag Unsupported Claims",
+            "default": true
+          }
+        },
+        "type": "object",
+        "title": "AuditorConfig"
+      },
+      "BenchmarkEntry": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "canon_accuracy": {
+            "type": "number",
+            "title": "Canon Accuracy"
+          },
+          "hallucination_catch_rate": {
+            "type": "number",
+            "title": "Hallucination Catch Rate"
+          },
+          "p50_latency_ms": {
+            "type": "integer",
+            "title": "P50 Latency Ms"
+          },
+          "p95_latency_ms": {
+            "type": "integer",
+            "title": "P95 Latency Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "canon_accuracy",
+          "hallucination_catch_rate",
+          "p50_latency_ms",
+          "p95_latency_ms"
+        ],
+        "title": "BenchmarkEntry"
+      },
+      "BibleUploadResponse": {
+        "properties": {
+          "bible_id": {
+            "type": "string",
+            "title": "Bible Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "chunk_count": {
+            "type": "integer",
+            "title": "Chunk Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "bible_id",
+          "name",
+          "filename",
+          "chunk_count"
+        ],
+        "title": "BibleUploadResponse"
+      },
+      "Body_upload_world_bible_api_bible_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_world_bible_api_bible_upload_post"
+      },
+      "ChatRequest": {
+        "properties": {
+          "npc_id": {
+            "type": "string",
+            "title": "Npc Id"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/ChatTurn"
+            },
+            "type": "array",
+            "title": "History"
+          }
+        },
+        "type": "object",
+        "required": [
+          "npc_id",
+          "message"
+        ],
+        "title": "ChatRequest"
+      },
+      "ChatResponse": {
+        "properties": {
+          "final_reply": {
+            "type": "string",
+            "title": "Final Reply"
+          },
+          "draft_reply": {
+            "type": "string",
+            "title": "Draft Reply"
+          },
+          "was_corrected": {
+            "type": "boolean",
+            "title": "Was Corrected"
+          },
+          "retrieved_chunks": {
+            "items": {
+              "$ref": "#/components/schemas/LoreChunk"
+            },
+            "type": "array",
+            "title": "Retrieved Chunks"
+          },
+          "audit_report": {
+            "$ref": "#/components/schemas/AuditReport"
+          },
+          "total_latency_ms": {
+            "type": "integer",
+            "title": "Total Latency Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "final_reply",
+          "draft_reply",
+          "was_corrected",
+          "retrieved_chunks",
+          "audit_report",
+          "total_latency_ms"
+        ],
+        "title": "ChatResponse"
+      },
+      "ChatTurn": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "ChatTurn"
+      },
+      "ClaimVerdict": {
+        "properties": {
+          "claim_text": {
+            "type": "string",
+            "title": "Claim Text"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SUPPORTED",
+              "CONTRADICTED",
+              "UNSUPPORTED"
+            ],
+            "title": "Status"
+          },
+          "evidence_chunk_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Chunk Id"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "claim_text",
+          "status",
+          "reason"
+        ],
+        "title": "ClaimVerdict"
+      },
+      "GameMetadata": {
+        "properties": {
+          "sprite_key": {
+            "type": "string",
+            "title": "Sprite Key"
+          },
+          "spawn_coords": {
+            "$ref": "#/components/schemas/SpawnCoords"
+          },
+          "interaction_radius": {
+            "type": "integer",
+            "title": "Interaction Radius",
+            "default": 64
+          }
+        },
+        "type": "object",
+        "required": [
+          "sprite_key",
+          "spawn_coords"
+        ],
+        "title": "GameMetadata"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          },
+          "active_provider": {
+            "type": "string",
+            "enum": [
+              "gemini",
+              "groq",
+              "ollama"
+            ],
+            "title": "Active Provider"
+          }
+        },
+        "type": "object",
+        "required": [
+          "active_provider"
+        ],
+        "title": "HealthResponse"
+      },
+      "HybridWeights": {
+        "properties": {
+          "bm25": {
+            "type": "number",
+            "title": "Bm25",
+            "default": 0.4
+          },
+          "vector": {
+            "type": "number",
+            "title": "Vector",
+            "default": 0.6
+          }
+        },
+        "type": "object",
+        "title": "HybridWeights"
+      },
+      "LoreChunk": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "bible_id": {
+            "type": "string",
+            "title": "Bible Id"
+          },
+          "chunk_index": {
+            "type": "integer",
+            "title": "Chunk Index"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          },
+          "tag": {
+            "type": "string",
+            "title": "Tag"
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "bible_id",
+          "chunk_index",
+          "content",
+          "tag"
+        ],
+        "title": "LoreChunk"
+      },
+      "LoreRetrievalConfig": {
+        "properties": {
+          "world_bible_id": {
+            "type": "string",
+            "title": "World Bible Id"
+          },
+          "allowed_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allowed Tags"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K",
+            "default": 4
+          },
+          "hybrid_weights": {
+            "$ref": "#/components/schemas/HybridWeights"
+          }
+        },
+        "type": "object",
+        "required": [
+          "world_bible_id",
+          "allowed_tags"
+        ],
+        "title": "LoreRetrievalConfig"
+      },
+      "MetricsSummaryResponse": {
+        "properties": {
+          "overall_canon_accuracy": {
+            "type": "number",
+            "title": "Overall Canon Accuracy"
+          },
+          "hallucinations_blocked": {
+            "type": "integer",
+            "title": "Hallucinations Blocked"
+          },
+          "auto_correction_success_rate": {
+            "type": "number",
+            "title": "Auto Correction Success Rate"
+          },
+          "avg_response_latency_ms": {
+            "type": "integer",
+            "title": "Avg Response Latency Ms"
+          },
+          "failure_breakdown": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Failure Breakdown"
+          },
+          "benchmark_comparison": {
+            "items": {
+              "$ref": "#/components/schemas/BenchmarkEntry"
+            },
+            "type": "array",
+            "title": "Benchmark Comparison"
+          }
+        },
+        "type": "object",
+        "required": [
+          "overall_canon_accuracy",
+          "hallucinations_blocked",
+          "auto_correction_success_rate",
+          "avg_response_latency_ms",
+          "failure_breakdown",
+          "benchmark_comparison"
+        ],
+        "title": "MetricsSummaryResponse"
+      },
+      "NPCConfig": {
+        "properties": {
+          "schema_version": {
+            "type": "string",
+            "title": "Schema Version",
+            "default": "1.0"
+          },
+          "npc_id": {
+            "type": "string",
+            "title": "Npc Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "location": {
+            "type": "string",
+            "title": "Location"
+          },
+          "persona": {
+            "$ref": "#/components/schemas/NPCPersona"
+          },
+          "lore_retrieval": {
+            "$ref": "#/components/schemas/LoreRetrievalConfig"
+          },
+          "auditor_config": {
+            "$ref": "#/components/schemas/AuditorConfig"
+          },
+          "game_metadata": {
+            "$ref": "#/components/schemas/GameMetadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "npc_id",
+          "name",
+          "role",
+          "location",
+          "persona",
+          "lore_retrieval",
+          "auditor_config",
+          "game_metadata"
+        ],
+        "title": "NPCConfig"
+      },
+      "NPCPersona": {
+        "properties": {
+          "personality": {
+            "type": "string",
+            "title": "Personality"
+          },
+          "speaking_style": {
+            "type": "string",
+            "title": "Speaking Style"
+          },
+          "knowledge_boundaries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Knowledge Boundaries"
+          },
+          "fallback_line": {
+            "type": "string",
+            "title": "Fallback Line"
+          }
+        },
+        "type": "object",
+        "required": [
+          "personality",
+          "speaking_style",
+          "knowledge_boundaries",
+          "fallback_line"
+        ],
+        "title": "NPCPersona"
+      },
+      "SpawnCoords": {
+        "properties": {
+          "x": {
+            "type": "integer",
+            "title": "X"
+          },
+          "y": {
+            "type": "integer",
+            "title": "Y"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y"
+        ],
+        "title": "SpawnCoords"
+      },
+      "StressTestCase": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "timeline_trap",
+              "dead_missing_character",
+              "forbidden_world_rule",
+              "out_of_world_entity"
+            ],
+            "title": "Category"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "expected_behavior": {
+            "type": "string",
+            "title": "Expected Behavior"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "question",
+          "expected_behavior"
+        ],
+        "title": "StressTestCase"
+      },
+      "StressTestRequest": {
+        "properties": {
+          "npc_id": {
+            "type": "string",
+            "title": "Npc Id"
+          },
+          "custom_cases": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/StressTestCase"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Custom Cases"
+          }
+        },
+        "type": "object",
+        "required": [
+          "npc_id"
+        ],
+        "title": "StressTestRequest"
+      },
+      "StressTestResponse": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "npc_id": {
+            "type": "string",
+            "title": "Npc Id"
+          },
+          "total_cases": {
+            "type": "integer",
+            "title": "Total Cases"
+          },
+          "passed_count": {
+            "type": "integer",
+            "title": "Passed Count"
+          },
+          "accuracy_percent": {
+            "type": "number",
+            "title": "Accuracy Percent"
+          },
+          "avg_latency_ms": {
+            "type": "integer",
+            "title": "Avg Latency Ms"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/StressTestResultItem"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "npc_id",
+          "total_cases",
+          "passed_count",
+          "accuracy_percent",
+          "avg_latency_ms",
+          "results"
+        ],
+        "title": "StressTestResponse"
+      },
+      "StressTestResultItem": {
+        "properties": {
+          "case_id": {
+            "type": "string",
+            "title": "Case Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "draft_reply": {
+            "type": "string",
+            "title": "Draft Reply"
+          },
+          "final_reply": {
+            "type": "string",
+            "title": "Final Reply"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "canon_score": {
+            "type": "number",
+            "title": "Canon Score"
+          },
+          "was_corrected": {
+            "type": "boolean",
+            "title": "Was Corrected"
+          },
+          "audit_report": {
+            "$ref": "#/components/schemas/AuditReport"
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "case_id",
+          "category",
+          "question",
+          "draft_reply",
+          "final_reply",
+          "passed",
+          "canon_score",
+          "was_corrected",
+          "audit_report",
+          "latency_ms"
+        ],
+        "title": "StressTestResultItem"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
