@@ -1,75 +1,79 @@
 import { useState } from 'react';
-import { BookOpen, Gamepad2, BarChart3 } from 'lucide-react';
+import { Hammer, MessageSquareCode, BarChart3 } from 'lucide-react';
+import { SetupStudio } from './components/SetupStudio/SetupStudio';
 
 type TabId = 'setup' | 'sandbox' | 'dashboard';
-
-const TABS: { id: TabId; label: string; icon: typeof BookOpen }[] = [
-  { id: 'setup', label: '1. Studio Setup', icon: BookOpen },
-  { id: 'sandbox', label: '2. 2D Sandbox & Live X-Ray', icon: Gamepad2 },
-  { id: 'dashboard', label: '3. QA & Benchmark Dashboard', icon: BarChart3 },
-];
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>('setup');
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
-      <header className="border-b border-slate-800 bg-slate-900 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-bold tracking-tight text-white">CanonGuard</h1>
-          <p className="text-xs text-slate-400">
-            Canon-Safe RAG NPC Studio &amp; Real-Time Hallucination Auditor
-          </p>
+      {/* Top Navigation Bar */}
+      <header className="border-b border-slate-800 bg-slate-900/80 px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+          <h1 className="text-base font-bold tracking-tight text-white">
+            CanonGuard <span className="font-normal text-slate-400">| RAG NPC Studio & Auditor</span>
+          </h1>
         </div>
 
-        <nav className="flex gap-2" aria-label="Main sections">
-          {TABS.map(({ id, label, icon: Icon }) => {
-            const active = activeTab === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setActiveTab(id)}
-                className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition ${
-                  active
-                    ? 'bg-amber-500 text-slate-950'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                <span>{label}</span>
-              </button>
-            );
-          })}
+        <nav className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveTab('setup')}
+            className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-medium transition cursor-pointer ${
+              activeTab === 'setup'
+                ? 'bg-amber-500 text-slate-950'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }`}
+          >
+            <Hammer className="h-4 w-4" />
+            <span>1. Studio Setup</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('sandbox')}
+            className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-medium transition cursor-pointer ${
+              activeTab === 'sandbox'
+                ? 'bg-amber-500 text-slate-950'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }`}
+          >
+            <MessageSquareCode className="h-4 w-4" />
+            <span>2. 2D Sandbox & X-Ray</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('dashboard')}
+            className={`flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-sm font-medium transition cursor-pointer ${
+              activeTab === 'dashboard'
+                ? 'bg-amber-500 text-slate-950'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }`}
+          >
+            <BarChart3 className="h-4 w-4" />
+            <span>3. QA & Benchmarks</span>
+          </button>
         </nav>
       </header>
 
-      <main className="flex-1 p-6">
-        {activeTab === 'setup' && (
-          <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
-            <h2 className="text-lg font-semibold">Studio Setup</h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Upload a World Bible, preview chunks, and configure NPCs.
-            </p>
-          </section>
-        )}
+      {/* Active Screen */}
+      <main className="flex-1 p-6 max-w-7xl w-full mx-auto">
+        {activeTab === 'setup' && <SetupStudio />}
 
         {activeTab === 'sandbox' && (
-          <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
-            <h2 className="text-lg font-semibold">2D Sandbox &amp; Live X-Ray</h2>
-            <p className="mt-1 text-sm text-slate-400">
-              50/50 split view for Phaser 3 gameplay and claim verification results.
-            </p>
-          </section>
+          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-8 text-center text-slate-400">
+            2D Sandbox & Live Claim X-Ray goes here next (Screen 2).
+          </div>
         )}
 
         {activeTab === 'dashboard' && (
-          <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-6">
-            <h2 className="text-lg font-semibold">QA &amp; Benchmark Dashboard</h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Stress-test controls, accuracy KPIs, and 3-way benchmark metrics.
-            </p>
-          </section>
+          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-8 text-center text-slate-400">
+            QA Stress-Test & 3-Way Benchmark Dashboard goes here next (Screen 3).
+          </div>
         )}
       </main>
     </div>
