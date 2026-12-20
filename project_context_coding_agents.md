@@ -25,11 +25,12 @@
   - [x] Built and verified the SQLite database schema (`backend/app/database.py` → `canon_guard.db`) with all 4 tables (`world_bibles`, `lore_chunks`, `npc_configs`, `audit_logs`).
   - [x] Built FastAPI boilerplate (`backend/app/main.py`) with lifespan DB initialization, CORS enabled for `http://localhost:5173` and `http://127.0.0.1:5173`, live `GET /health`, and schema-compliant mocked endpoints for all remaining routes.
 - **Person B (Frontend & 2D Game) — Status _(To be updated by Person B)_:**
-  - [ ] Scaffold React + TypeScript + Vite project with Tailwind CSS, Lucide Icons, and Phaser 3.
-  - [ ] Download and organize top-down 2D RPG tilesets and character sprites into `frontend/public/assets/`.
-  - [ ] Build the top-level 3-tab navigation shell (Studio Setup, 2D Sandbox & Live X-Ray, QA & Benchmark Dashboard).
+  - [x] Scaffolded React + TypeScript + Vite project (`frontend/`) with Tailwind CSS (`@tailwindcss/vite`), Lucide Icons (`lucide-react`), Recharts (`recharts`), and Phaser 3 (`phaser`).
+  - [x] Created the typed OpenAPI client and TypeScript interfaces (`frontend/src/api/schema.ts`) aligned with root `openapi.json` (`NPCConfig`, `LoreChunk`, `ChatResponse`, `AuditReport`, `StressTestResponse`, `MetricsSummaryResponse`).
+  - [x] Built the top-level 3-tab navigation shell (`src/App.tsx`: Studio Setup, 2D Sandbox & Live X-Ray, QA & Benchmark Dashboard), wired `<SetupStudio />` (`src/components/SetupStudio/SetupStudio.tsx`), created `frontend/public/assets/{maps,sprites,tilesets}`, and verified `npm run build` (`tsc -b && vite build`) passes cleanly with zero errors.
+  - [x] Populated `frontend/public/assets/` with top-down 2D RPG placeholder PNGs (`tilesets/tavern_tiles.png` and `sprites/{player,blacksmith_idle,innkeeper_idle,archivist_idle}.png`).
+  - [x] Merged the `frontend` branch PR into `main` on GitHub and synced local branches.
   - _Integration Note:_ Backend mock endpoints are runnable via `uvicorn app.main:app --reload --port 8000` (Swagger UI at `http://127.0.0.1:8000/docs`). Use root `openapi.json` and `sample_data/default_npcs.json` for TypeScript interfaces, Phaser `sprite_key`s, and `spawn_coords`.
-
 ### Active Next Milestone (Week 2)
 
 - **Person A:** Build `services/parser.py` (`.md`/`.txt`/`.pdf` extraction + 300–400 token sentence-aware chunker with 50-token overlap), replace mocked `/api/bible/upload` and `/api/bible/{bible_id}/chunks` with live SQLite persistence in `routers/bible.py`, and add chunking unit tests on `oakhaven_lore.md`.
